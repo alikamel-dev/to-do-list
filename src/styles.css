@@ -219,6 +219,10 @@ a:has(svg > use[href*="mastodon"]) {
   --original-color: #6364FF;
 }
 
+a:has(svg > use[href*="x"]) {
+  --original-color: #000000;
+}
+
 b {
   /* The specification does not specify default styles for the `b` element. */  
   font-weight: bold;
