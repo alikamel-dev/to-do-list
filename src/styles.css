@@ -51,6 +51,16 @@
 
   --main-content-list-item-details-color: #2D2D2D;
 
+  /* Priority colors were derived from the brand color by changing the hue, then adjusting the lightness so that the resulting color has a sufficient contrast (at least 3:1) with the adjacent colors in both light and dark modes. */
+
+  /* TODO: Use better colors to represent priorities. Use two variants of each color for light and dark modes if that will be appropriate. */
+
+  --priority-low-color: #A18708;
+  --priority-normal-color: #399C07;
+  --priority-high-color: #F74B4B;
+
+  --priority-unset-color: var(--foreground-color);
+
   /* (3) Other */
 
   --default-border: 1px solid var(--brand-color);
@@ -145,12 +155,12 @@ button {
   user-select: none;
 }
 
-button:active, button.active {
+button:not(.main-content-list-item-priority):active, button.active {
   background-color: var(--brand-color) !important;
   color: var(--background-color) !important;
 }
 
-button:active *, button.active * {
+button:not(.main-content-list-item-priority):active *, button.active * {
   color: var(--background-color) !important;
   fill: var(--background-color) !important;
 }
@@ -607,6 +617,10 @@ body > * {
   box-shadow: var(--list-item-box-shadow);
 }
 
+.main-content-list-item *:focus-visible {
+  outline-color: var(--brand-color);
+}
+
 .main-content-list-item label {
   display: flex;
   justify-content: space-between;
@@ -670,6 +684,12 @@ body > * {
   padding: 0 3px;
 }
 
+.main-content-list-item .main-content-list-item-priority {
+  min-width: 16px;
+  aspect-ratio: 1;
+
+  background-color: var(--priority-unset-color);
+}
 
 /* (2 - 3) Empty state message styles */
 
