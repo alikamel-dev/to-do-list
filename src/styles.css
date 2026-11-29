@@ -617,13 +617,20 @@ body > * {
   column-gap: 0.4em;
 }
 
-/* Slight adjustment to make the title align with the checkbox. */
 .main-content-list-item-title {
+  /* Needed to properly position the `::after` pseudo-element for overdue tasks. */
+  display: flex;
+  align-items: center;
+
+  gap: 1rem;
+
+  /* Slight adjustment to make the title align with the checkbox. */
   margin-top: -1px;
   margin-bottom: 1px;
 }
 
-.main-content-list-item:has(input[type="checkbox"]:checked) .main-content-list-item-title {
+/* Applying a `text-decoration` to `.main-content-list-item-title` causes the decoration to apply to its `::after` pseudo-element, which is not desired. */
+.main-content-list-item:has(input[type="checkbox"]:checked) .main-content-list-item-title > .text {
   text-decoration: line-through;
 }
 
@@ -636,6 +643,29 @@ body > * {
 .main-content-list-item-due-date {
   font-size: 0.85em;
 }
+
+.main-content-list-item:has(.overdue) {
+  background-color: var(--muted-color);
+
+  .main-content-list-item-due-date {
+    color: var(--brand-color);
+  }
+}
+
+.main-content-list-item:has(.overdue) .main-content-list-item-title::after {
+  content: 'overdue';
+
+  font-size: small;
+
+  color: var(--brand-color);
+  background-color: hsl(from var(--brand-color) h s 90%);
+
+  border: var(--default-border);
+  border-radius: 4px;
+
+  padding: 0 3px;
+}
+
 
 /* (2 - 3) Empty state message styles */
 

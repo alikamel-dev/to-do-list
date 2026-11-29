@@ -373,7 +373,10 @@
                       <input type="checkbox" name="" id="" class="main-content-list-item-checkbox" data-type="task.is-completed"/>
 
                       <span class="main-content-list-item-title" data-type="task.title">
-                        <!-- Task title -->
+                        <!-- The child element is needed to prevent `text-decoration: line-through` from being applied to `span.main-content-list-item-title::after`. -->
+                        <span class="text">
+                          <!-- Task title -->
+                        </span>
                       </span>
                     </div>
 
@@ -382,6 +385,7 @@
                       <span class="main-content-list-item-due-date" data-type="task.due-date">
                         <span class="text">
                           <!-- Task due date (use 'Today' for current date, 'MMM DD' for date within the current year, or 'MMM DD, YYYY' for date within another year.) -->
+                          Jan 12
                         </span>
                       </span>
                     </div>
