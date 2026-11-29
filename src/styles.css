@@ -49,6 +49,8 @@
   /* Used as the background color for secondary buttons and hover/focus states. */
   --muted-color: rgba(0, 0, 0, 0.05);
 
+  --main-content-list-item-details-color: #2D2D2D;
+
   /* (3) Other */
 
   --default-border: 1px solid var(--brand-color);
@@ -67,6 +69,8 @@
 
   /* Used as the background color for secondary buttons and hover/focus states. */
   --muted-color: rgba(255, 255, 255, 0.15);
+
+  --main-content-list-item-details-color: #ADADAD;
 
   /* (3) Other */
 
@@ -170,7 +174,7 @@ a:not(:is(.icon)):hover, button:hover {
   background-color: var(--muted-color);
 }
 
-a.icon-with-text, a[target="_blank"] {
+.icon-with-text, a[target="_blank"] {
   display: flex;
   align-items: center;
 
@@ -283,7 +287,7 @@ input[type="checkbox"]:focus-visible {
   outline-color: var(--brand-color);
 }
 
-.task-completed-checkbox {
+.main-content-list-item-checkbox {
   --checkbox-background-image: url(assets/images/icons/check-circle-fill.svg);
 
   --checkbox-background-size: 130%;
@@ -561,22 +565,16 @@ body > * {
 }
 
 .main-content-title {
-  display: flex;
-  flex-direction: row-reverse;
-
-  justify-content: start;
-  align-items: center;
-
   gap: 6px;
 }
 
 /* Slight adjustment to make the tab name more vertically aligned with the tab icon. */
-.main-content-title-name {
+.main-content-title > .text {
   position: relative;
   top: 0.05em;
 }
 
-.main-content-title-icon {
+.main-content-title > .icon {
   width: 1.35em;
 }
 
@@ -587,38 +585,56 @@ body > * {
   padding-left: calc(3 * var(--padding-top));
 }
 
-/* (2 - 2 - 1) Task list item styles */
+/* (2 - 2 - 1) Main content list item styles */
 
-ul.main-content-list {
+.main-content-list {
   display: grid;
   row-gap: 12px;
 }
 
-li.task {
+.main-content-list-item {
   border-radius: var(--default-border-radius);
   border-left: 4px solid var(--brand-color);
 
-  padding: 6px 0;
-  padding-left: 10px;
+  --main-content-list-item-padding-left-right: 0.6em;
+
+  padding: 6px var(--main-content-list-item-padding-left-right);
 
   box-shadow: var(--list-item-box-shadow);
 }
 
-li.task label {
+.main-content-list-item label {
   display: flex;
+  justify-content: space-between;
+}
+
+.main-content-list-item label > * {
+  display: grid;
+  grid-auto-flow: column;
+
   align-items: center;
 
-  gap: 0.4em;
+  column-gap: 0.4em;
 }
 
-/* Slight adjustment to make the tab name more vertically aligned with the tab icon. */
-li.task .task-title {
-  position: relative;
-  top: 0.01em;
+/* Slight adjustment to make the title align with the checkbox. */
+.main-content-list-item-title {
+  margin-top: -1px;
+  margin-bottom: 1px;
 }
 
-li.task:has(.task-completed-checkbox:checked) .task-title {
+.main-content-list-item:has(input[type="checkbox"]:checked) .main-content-list-item-title {
   text-decoration: line-through;
+}
+
+.main-content-list-item-details {
+  column-gap: var(--main-content-list-item-padding-left-right) !important;
+
+  color: var(--main-content-list-item-details-color);
+}
+
+.main-content-list-item-due-date {
+  font-size: 0.85em;
 }
 
 /* (2 - 3) Empty state message styles */

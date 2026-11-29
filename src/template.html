@@ -354,27 +354,37 @@
         </template>
 
         <div class="main-content-wrapper">
-          <h2 class="main-content-title">
-            <span class="main-content-title-name">
-              <!-- Name of the current tab -->
-            </span>
-
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="main-content-title-icon">
+          <h2 class="main-content-title icon-with-text">
+            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
               <!-- <use href=""></use> -->
             </svg>
+
+            <span class="text">
+             <!-- Name of the current tab -->
+            </span>
           </h2>
 
           <div class="main-content-body">
-            <ul class="main-content-list tasks no-marker" style="display: none;">
-              <template id="task-list-item-template">
-                <!-- TODO: Add other details to the task list item. The Odin Project recommends the due date and a control to change the priority. -->
-
-                <li class="task">
+            <ul class="main-content-list no-marker" data-type="tasks">
+              <template id="list-item-task">
+                <li class="main-content-list-item" data-type="task">
                   <label for="">
-                    <input type="checkbox" name="" id="" class="task-completed-checkbox"/>
+                    <div class="input-title-and-control">
+                      <input type="checkbox" name="" id="" class="main-content-list-item-checkbox" data-type="task.is-completed"/>
 
-                    <span class="task-title">
-                    </span>
+                      <span class="main-content-list-item-title" data-type="task.title">
+                        <!-- Task title -->
+                      </span>
+                    </div>
+
+                    <div class="main-content-list-item-details task-details">
+                      <!-- TODO: Create styles for the case where the item is overdue. -->
+                      <span class="main-content-list-item-due-date" data-type="task.due-date">
+                        <span class="text">
+                          <!-- Task due date (use 'Today' for current date, 'MMM DD' for date within the current year, or 'MMM DD, YYYY' for date within another year.) -->
+                        </span>
+                      </span>
+                    </div>
                   </label>
                 </li>
               </template>
