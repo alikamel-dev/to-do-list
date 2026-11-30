@@ -174,6 +174,11 @@
         <symbol id="toggle-sidebar-icon" viewBox="0 0 256 256">
           <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H88V56H216V200Z"></path>
         </symbol>
+
+        <!-- (D - 13) Notes icon -->
+        <symbol id="notes-icon" viewBox="0 0 256 256">
+          <path d="M90,96a6,6,0,0,1,6-6h64a6,6,0,0,1,0,12H96A6,6,0,0,1,90,96Zm6,38h64a6,6,0,0,0,0-12H96a6,6,0,0,0,0,12Zm32,20H96a6,6,0,0,0,0,12h32a6,6,0,0,0,0-12ZM222,48V156.69a13.94,13.94,0,0,1-4.1,9.9L166.59,217.9a13.94,13.94,0,0,1-9.9,4.1H48a14,14,0,0,1-14-14V48A14,14,0,0,1,48,34H208A14,14,0,0,1,222,48ZM48,210H154V160a6,6,0,0,1,6-6h50V48a2,2,0,0,0-2-2H48a2,2,0,0,0-2,2V208A2,2,0,0,0,48,210Zm153.52-44H166v35.52Z"></path>
+        </symbol>      
       </defs>
     </svg>
 
@@ -372,36 +377,59 @@
           <div class="main-content-body">
             <ul class="main-content-list no-marker" data-type="tasks">
               <template id="list-item-task">
-                <li class="main-content-list-item" data-type="task">
+                <li class="main-content-list-item" tabindex="0" data-type="task">
+                  <!-- TODO: Set the values of the `for`, `name` and `id` attributes of the following `label` and `input` elements in the script. -->
+
+                  <!-- TODO: Prevent clicking the label from checking the checkbox. -->
+
                   <label for="">
                     <div class="input-title-and-control">
-                      <input type="checkbox" name="" id="" class="main-content-list-item-checkbox" data-type="task.is-completed"/>
+                      <input type="checkbox" name="" id="" class="main-content-list-item-checkbox" data-type="isCompleted"/>
 
-                      <span class="main-content-list-item-title" data-type="task.title">
-                        <!-- The child element is needed to prevent `text-decoration: line-through` from being applied to `span.main-content-list-item-title::after`. -->
-                        <span class="text">
-                          <!-- Task title -->
-                        </span>
+                      <span class="main-content-list-item-title" data-type="title">
+                        <!-- Task title -->
                       </span>
+
+                      <div class="main-content-list-item-badges">
+                        <!-- TODO: Set the value for `aria-label` in the script -->
+                        <span class="main-content-list-item-badge-subtasks hidden" data-type="numberOfCompletedSubtasks" aria-label="">
+                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                            <use href="#minimalist-logo-tickmark"></use>
+                          </svg>
+
+                          <span class="text">
+                            <!-- If there are subtasks, Number of subtasks completed / Total number of subtasks. -->
+                          </span>
+                        </span>
+
+                        <span class="main-content-list-item-badge-overdue hidden" data-type="isOverdue">
+                          <!-- If overdue, overdue. -->
+                        </span>
+
+                        <!-- TODO: Set the value for `aria-label` in the script -->
+                        <span class="main-content-list-item-badge-has-notes hidden" data-type="hasNotes" aria-label="">
+                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                            <use href="#notes-icon"></use>
+                          </svg>
+                        </span>
+                      </div>                      
                     </div>
 
                     <div class="main-content-list-item-details task-details">
-                      <!-- TODO: Create styles for the case where the item is overdue. -->
-                      <span class="main-content-list-item-due-date" data-type="task.due-date">
+                      <!-- TODO: Set the value for `aria-label` to the full date ('MMM DD, YYYY') -->
+                      <span class="main-content-list-item-due-date" data-type="due-date" aria-label="">
                         <span class="text">
                           <!-- Task due date (use 'Today' for current date, 'MMM DD' for date within the current year, or 'MMM DD, YYYY' for date within another year.) -->
                         </span>
                       </span>
 
-                      <button type="button" class="main-content-list-item-priority" data-type="task.priority">
+                      <!-- TODO: Set the value for `aria-label` -->
+                      <button type="button" class="main-content-list-item-priority" data-type="priority" aria-label="priority: unset. Press to change priority.">
+                        <!-- TODO: Set priority color using CSS and JavaScript. -->
                         <span class="priority-color">
                           <!-- Priority color set using CSS and JavaScript. -->
                         </span>
-
-                        <span class="sr-only">
-                          Change priority. Current priority is <span class="priority">unset</span>.
-                        </span>
-                      </span>
+                      </button>
                     </div>
                   </label>
                 </li>

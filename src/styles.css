@@ -66,7 +66,7 @@
   --default-border: 1px solid var(--brand-color);
   --default-border-radius: 4px;
 
-  --list-item-box-shadow:
+  --main-content-list-item-box-shadow:
     0 1px 2px rgba(46, 46, 46, 0.08),
     0 4px 8px -2px rgba(46, 46, 46, 0.2);
 }
@@ -84,7 +84,7 @@
 
   /* (3) Other */
 
-  --list-item-box-shadow:
+  --main-content-list-item-box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.3),
     0 4px 8px -2px rgba(0, 0, 0, 0.55);
 }
@@ -142,6 +142,10 @@
   color: var(--foreground-color);
 }
 
+label, *[tabindex="0"] {
+  cursor: pointer;
+}
+
 *:disabled {
   cursor: not-allowed;
 }
@@ -189,6 +193,10 @@ a:not(:is(.icon)):hover, button:hover {
   align-items: center;
 
   gap: 0.15em;
+}
+
+.hidden {
+  display: none !important;
 }
 
 /* TODO: Use `attr(data-original-color)` instead of `var(--original-color, var(--brand-color))` when browser support is suitable. */
@@ -603,21 +611,27 @@ body > * {
 
 .main-content-list {
   display: grid;
+
   row-gap: 12px;
 }
 
 .main-content-list-item {
-  border-radius: var(--default-border-radius);
   border-left: 4px solid var(--brand-color);
+  border-radius: var(--default-border-radius);
 
+  /* Used as the column gap in the main content list item details section. */
   --main-content-list-item-padding-left-right: 0.6em;
 
   padding: 6px var(--main-content-list-item-padding-left-right);
 
-  box-shadow: var(--list-item-box-shadow);
+  box-shadow: var(--main-content-list-item-box-shadow);
 }
 
-.main-content-list-item *:focus-visible {
+.main-content-list-item:hover, .main-content-list-item:focus-visible {
+  background-color: var(--muted-color);
+}
+
+.main-content-list-item:focus-visible, .main-content-list-item *:focus-visible {
   outline-color: var(--brand-color);
 }
 
@@ -636,19 +650,16 @@ body > * {
 }
 
 .main-content-list-item-title {
-  /* Needed to properly position the `::after` pseudo-element for overdue tasks. */
-  display: flex;
-  align-items: center;
-
   gap: 1rem;
 
   /* Slight adjustment to make the title align with the checkbox. */
   margin-top: -1px;
   margin-bottom: 1px;
+
+  margin-right: 10px;
 }
 
-/* Applying a `text-decoration` to `.main-content-list-item-title` causes the decoration to apply to its `::after` pseudo-element, which is not desired. */
-.main-content-list-item:has(input[type="checkbox"]:checked) .main-content-list-item-title > .text {
+.main-content-list-item:has(input[type="checkbox"]:checked) .main-content-list-item-title {
   text-decoration: line-through;
 }
 
@@ -662,7 +673,7 @@ body > * {
   font-size: 0.85em;
 }
 
-.main-content-list-item:has(.overdue) {
+.main-content-list-item.overdue {
   background-color: var(--muted-color);
 
   .main-content-list-item-due-date {
@@ -670,10 +681,20 @@ body > * {
   }
 }
 
-.main-content-list-item:has(.overdue) .main-content-list-item-title::after {
-  content: 'overdue';
+.main-content-list-item-badges, .main-content-list-item-badges > * {
+  display: grid;
+  grid-auto-flow: column;
 
+  align-items: center;
+  align-content: center;
+
+  column-gap: 0.4em;
+}
+
+.main-content-list-item-badges > * {
   font-size: small;
+
+  text-transform: lowercase;
 
   color: var(--brand-color);
   background-color: hsl(from var(--brand-color) h s 90%);
@@ -682,6 +703,33 @@ body > * {
   border-radius: 4px;
 
   padding: 0 3px;
+
+  /* Slight adjustment to make the text within each badge appear centered. */
+  padding-top: 1px;
+  padding-bottom: -1px;
+}
+
+.main-content-list-item-badges > *:has(> .icon:only-child) {
+  font-size: medium;
+
+  background-color: transparent;
+
+  border: none;
+}
+
+.main-content-list-item-badges > * > .icon {
+  width: 1.35em;
+
+  aspect-ratio: 1;
+
+  /* Slight adjustment to make the icon within each badge appear centered. */
+  padding-bottom: 1px;
+  padding-top: -1px;
+}
+
+.main-content-list-item-badge-has-notes {
+  /* Slight adjustment to make the badge icon appear closer to the other badges. */
+  margin-left: -2px;
 }
 
 .main-content-list-item .main-content-list-item-priority {
@@ -689,6 +737,15 @@ body > * {
   aspect-ratio: 1;
 
   background-color: var(--priority-unset-color);
+}
+
+.main-content-list-item-has-notes {
+  --main-content-list-item-has-notes-width: 1.2em;
+
+  min-width: var(--main-content-list-item-has-notes-width);
+  max-width: var(--main-content-list-item-has-notes-width);
+
+  aspect-ratio: 1;
 }
 
 /* (2 - 3) Empty state message styles */
