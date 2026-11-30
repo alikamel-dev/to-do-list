@@ -68,8 +68,36 @@ const Task = class extends TaskPrototype {
     return structuredClone(this.#dueDate);
   }
 
+  // TODO: Move date utility functions to a separate module, if more appropriate.
+
+  // Reset the time (hours, minutes, seconds, and milliseconds) to zero for time-independent comparisons.
+  static #resetTimeToZero(date) {
+    if (date !== null)
+      date.setHours(0, 0, 0, 0);
+  }
+
   set dueDate(newDueDate = null) {
     this.#dueDate = validateDataType(newDueDate, 'dueDate', ['Date', 'Null']);
+
+    Task.#resetTimeToZero(date);
+  }
+
+  get isToday() {
+    if (this.#dueDate === null)
+      return false;
+
+    const currentDate = Task.#resetTimeToZero(new Date());
+
+    return (currentDate === newDate);
+  }
+
+  get isOverdue() {
+    if (this.#dueDate === null)
+      return false;
+
+    const currentDate = Task.#resetTimeToZero(new Date());
+
+    return (currentDate > newDate);
   }
 
   // Accessors for priority
@@ -116,6 +144,23 @@ const Task = class extends TaskPrototype {
       validateDataTypeOfArrayValues(subtasksArray, 'subtasks', ['Subtask']);
 
     this.#subtasks = subtasksArray;
+  }
+
+  get numberOfSubtasks() {
+    if (this.#subtasks === null)
+      return 0;
+
+    return this.#subtasks.length;
+  }
+
+  get numberOfCompletedSubtasks() {
+    if (this.#subtasks === null)
+      return 0;
+
+    const completedSubtasks = this.#subtasks.filter(subtask => subtask.isComplete);
+    const numberOfCompletedSubtasks = completedSubtasks.length;
+
+    return numberOfCompletedSubtasks;
   }
 
   // Accessors for tasklist
