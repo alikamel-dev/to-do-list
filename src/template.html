@@ -377,7 +377,8 @@
           <div class="main-content-body">
             <ul class="main-content-list no-marker" data-type="tasks">
               <template id="list-item-task">
-                <li class="main-content-list-item" tabindex="0" data-type="task">
+                <!-- TODO: Make elements with `tabindex="0"` respond to the `Enter` and the `Space` keys the same way they would respond to a click. -->
+                <li class="main-content-list-item" tabindex="0" role="button" data-type="task">
                   <!-- TODO: Set the values of the `for`, `name` and `id` attributes of the following `label` and `input` elements in the script. -->
 
                   <!-- TODO: Prevent clicking the label from checking the checkbox. -->
