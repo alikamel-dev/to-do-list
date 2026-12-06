@@ -3,3 +3,9 @@ dist
 
 # Linter configuration files
 .hintrc
+
+# Draft file for saving drafts of code or commit messages. Any file ending in `.draft` before the file extension is considered a draft file and is not tracked.
+*.draft.*
+
+# Directory for saving draft files
+.drafts/
