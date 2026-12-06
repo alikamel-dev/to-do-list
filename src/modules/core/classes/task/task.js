@@ -7,6 +7,7 @@ import { taskManager } from "../taskManager/taskManager";
 import { Subtask } from "./subtask";
 import { subscribeToTopic } from "../../TopicPubSub";
 import { taskMovedTopic } from "../taskManager/topic_taskMoved";
+import { resetTimeToZero } from "../../../utils/resetTimeToZero";
 
 const Task = class extends TaskPrototype {
   // Private elements commented out are those inherited from the mixin.
@@ -68,37 +69,35 @@ const Task = class extends TaskPrototype {
     return structuredClone(this.#dueDate);
   }
 
-  // TODO: Move date utility functions to a separate module, if more appropriate.
-
-  // Reset the time (hours, minutes, seconds, and milliseconds) to zero for time-independent comparisons.
-  static #resetTimeToZero(date) {
-    if (date !== null)
-      date.setHours(0, 0, 0, 0);
-  }
-
   set dueDate(newDueDate = null) {
     this.#dueDate = validateDataType(newDueDate, 'dueDate', ['Date', 'Null']);
 
-    Task.#resetTimeToZero(date);
+    // Reset the time component of the date, allowing for time-independent date comparisons.
+    resetTimeToZero(this.#dueDate);
   }
 
   get isToday() {
     if (this.#dueDate === null)
       return false;
 
-    const currentDate = Task.#resetTimeToZero(new Date());
+    const taskDate = this.#dueDate;
+    const todayDate = resetTimeToZero(new Date());
 
-    return (currentDate === newDate);
+    // Comparing two date objects using an equality operator (as `===`) will always return `false` as equality operator returns `true` when two objects being compared have the same reference.
+    return (taskDate.getTime() === todayDate.getTime());
   }
 
   get isOverdue() {
     if (this.#dueDate === null)
       return false;
 
-    const currentDate = Task.#resetTimeToZero(new Date());
+    const taskDate = this.#dueDate;
+    const todayDate = resetTimeToZero(new Date());
 
-    return (currentDate > newDate);
+    return (taskDate < todayDate);
   }
+
+  // TODO: Create other date-related methods as needed.
 
   // Accessors for priority
 
