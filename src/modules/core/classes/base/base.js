@@ -1,8 +1,10 @@
-import { descriptionMixin, idMixin, isCompleteMixin, titleMixin } from "./mixins";
+import { descriptionMixin, titleMixin } from "./mixins";
 
-const TaskPrototype = isCompleteMixin(descriptionMixin(titleMixin()));
+// Base classes for task and subtask classes implement their own methods for completion status, since they require additional behavior such as marking all subtasks as complete when a task is marked as complete.
 
-const SubtaskPrototype = isCompleteMixin(titleMixin());
+const TaskPrototype = descriptionMixin(titleMixin());
+
+const SubtaskPrototype = titleMixin();
 
 const TasklistPrototype = descriptionMixin(titleMixin());
 

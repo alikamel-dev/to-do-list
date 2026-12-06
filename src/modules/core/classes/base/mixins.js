@@ -87,7 +87,9 @@ const isCompleteMixin = (Base = class {}) => class IsCompleteMixin extends Base 
   }
 
   toggleCompletionStatus() {
-    this.#isComplete = !this.isComplete;
+    this.#isComplete = !this.#isComplete;
+
+    return this.#isComplete;
   }
 }
 

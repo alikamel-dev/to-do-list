@@ -1,3 +1,4 @@
+import { validateDataType } from "../../../utils/validateDataType";
 import { SubtaskPrototype } from "../base/base";
 import { generateId } from "../base/generateId";
 
@@ -8,7 +9,7 @@ const Subtask = class extends SubtaskPrototype {
 
   // #title;
 
-  // #isComplete;
+  #isComplete = false;
 
   constructor({ title }) {
     super();
@@ -32,8 +33,38 @@ const Subtask = class extends SubtaskPrototype {
   // Accessors
   // ---------
 
+  // Accessors for ID
+
   get id() {
     return this.#id;
+  }
+
+  // Accessors for completion status
+
+  get isComplete() {
+    return this.#isComplete;
+  }
+
+  set isComplete(isComplete) {
+    validateDataType(isComplete, 'isComplete', ['Boolean']);
+
+    this.#isComplete = isComplete;
+  }
+
+  // The following methods call the setter instead of directly mutating the private variable to ensure the associated effects on tasks occur.
+
+  markAsComplete() {
+    this.isComplete = true;
+  }
+
+  markAsIncomplete() {
+    this.isComplete = false;
+  }
+
+  toggleCompletionStatus() {
+    this.isComplete = !this.#isComplete;
+
+    return this.#isComplete;
   }
 
   // JSON-related methods

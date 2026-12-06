@@ -24,6 +24,8 @@ const Task = class extends TaskPrototype {
 
   #subtasks;
 
+  #isComplete = false;
+
   // Read-only field whose value is the tasklist to which the task belongs, or `null` if none. The value is internally updated when the tasklist is added or removed from a tasklist.
   #tasklist = null;
 
@@ -160,6 +162,36 @@ const Task = class extends TaskPrototype {
     const numberOfCompletedSubtasks = completedSubtasks.length;
 
     return numberOfCompletedSubtasks;
+  }
+
+  // Accessors for completion status
+
+  get isComplete() {
+    return this.#isComplete;
+  }
+
+  set isComplete(isComplete) {
+    this.#isComplete = validateDataType(isComplete, 'isComplete', ['Boolean']);
+
+    // Marking a task as complete automatically marks all of its subtasks as complete.
+    if (isComplete)
+      this.#subtasks.forEach(subtask => subtask.markAsComplete());
+  }
+
+  // The following methods call the setter instead of directly mutating the private variable to ensure the associated effects on subtasks occur.
+
+  markAsComplete() {
+    this.isComplete = true;
+  }
+
+  markAsIncomplete() {
+    this.isComplete = false;
+  }
+
+  toggleCompletionStatus() {
+    this.isComplete = !this.#isComplete;
+
+    return this.#isComplete;
   }
 
   // Accessors for tasklist
