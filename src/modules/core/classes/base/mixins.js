@@ -17,7 +17,7 @@ const newMixinError = (Mixin) => {
 
 // ID field is defined for each class as it requires a private setter to be used on constructing an instance of a class from a JSON object,.
 
-// Mixin for title field
+// (1) Mixin for title field
 const titleMixin = (Base = class {}) => class TitleMixin extends Base {
   #title;
 
@@ -34,10 +34,13 @@ const titleMixin = (Base = class {}) => class TitleMixin extends Base {
 
   set title(newTitle) {
     this.#title = validateDataType(newTitle, 'title', ['String']);
+
+    if (this.#title.length === 0)
+      throw new Error(`Title field cannot be an empty string.`)
   }
 }
 
-// Mixin for description field
+// (2) Mixin for description field
 const descriptionMixin = (Base = class {}) => class DescriptionMixin extends Base {
   #description;
 
@@ -52,12 +55,12 @@ const descriptionMixin = (Base = class {}) => class DescriptionMixin extends Bas
     return this.#description;
   }
 
-  set description(newDescription) {
-    this.#description = validateDataType(newDescription, 'description', ['String', 'Null']);
+  set description(newDescription = '') {
+    this.#description = validateDataType(newDescription, 'description', ['String']);
   }
 }
 
-// Mixin for completion status field
+// (3) Mixin for completion status field
 const isCompleteMixin = (Base = class {}) => class IsCompleteMixin extends Base {
   #isComplete;
 
@@ -92,10 +95,6 @@ const isCompleteMixin = (Base = class {}) => class IsCompleteMixin extends Base 
     return this.#isComplete;
   }
 }
-
-// Mixin for object comparison method
-
-// TODO: Implement mixin for object comparison method.
 
 export {
   titleMixin,

@@ -16,7 +16,7 @@ const Tasklist = class extends TasklistPrototype {
 
   #tasks;
 
-  constructor({ title, description = null }) {
+  constructor({ title, description }) {
     super();
 
     this.#id = generateId();

@@ -31,7 +31,7 @@ const Task = class extends TaskPrototype {
 
   // #isComplete;
 
-  constructor({ title, description = null, dueDate = null, priority = null, notes = null, subtasks = null }) {
+  constructor({ title, description, dueDate, priority, notes, subtasks }) {
     super();
 
     this.#id = generateId();
@@ -114,8 +114,7 @@ const Task = class extends TaskPrototype {
     if (getDataTypeOf(newPriority) === 'Number' && !Number.isInteger(newPriority))
       throw new TypeError(`priority can only be represented by a ${markAsCode('Number')} representing an integer.`);
 
-    // `Number.isInteger` returns `true` for some floating point numbers. Refer to https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isInteger#description.
-    this.#priority = Math.trunc(newPriority);
+    this.#priority = newPriority;
   }
 
   // Accessors for notes
@@ -124,40 +123,28 @@ const Task = class extends TaskPrototype {
     return this.#notes;
   }
 
-  set notes(newNotes = null) {
-    this.#notes = validateDataType(newNotes, 'notes', ['String', 'Null']);
+  set notes(newNotes = '') {
+    this.#notes = validateDataType(newNotes, 'notes', ['String']);
   }
 
   // Accessors for subtasks
 
   get subtasks() {
-    if (this.#subtasks === null)
-      return null;
-
     // Return a copy of the array to prevent mutation
     return Array.from(this.#subtasks);
   };
 
-  set subtasks(newSubtasks = null) {
-    const subtasksArray = validateDataType(newSubtasks, 'subtasks', ['Array', 'Null']);
+  set subtasks(newSubtasks = []) {
+    validateDataTypeOfArrayValues(newSubtasks, 'subtasks', ['Subtask']);
 
-    if (subtasksArray)
-      validateDataTypeOfArrayValues(subtasksArray, 'subtasks', ['Subtask']);
-
-    this.#subtasks = subtasksArray;
+    this.#subtasks = newSubtasks;
   }
 
   get numberOfSubtasks() {
-    if (this.#subtasks === null)
-      return 0;
-
     return this.#subtasks.length;
   }
 
   get numberOfCompletedSubtasks() {
-    if (this.#subtasks === null)
-      return 0;
-
     const completedSubtasks = this.#subtasks.filter(subtask => subtask.isComplete);
     const numberOfCompletedSubtasks = completedSubtasks.length;
 
@@ -244,7 +231,7 @@ const Task = class extends TaskPrototype {
     const JSONTaskObject = JSON.parse(JSONTask);
 
     // Convert plain objects representing class instances to the correct class before construction.
-    JSONTaskObject.subtasks = JSONTaskObject.subtasks?.map(JSONSubtaskObject => Subtask.fromJSON(JSONSubtaskObject));
+    JSONTaskObject.subtasks = JSONTaskObject.subtasks.map(JSONSubtaskObject => Subtask.fromJSON(JSONSubtaskObject));
 
     const task = new Task(JSONTaskObject);
 
