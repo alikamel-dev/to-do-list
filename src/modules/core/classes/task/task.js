@@ -112,7 +112,7 @@ const Task = class extends TaskPrototype {
 
     // Validate that `newPriority` represents an integer number.
     if (getDataTypeOf(newPriority) === 'Number' && !Number.isInteger(newPriority))
-      throw new TypeError(`priority can only be represented by a ${markAsCode('Number')} representing an integer.`);
+      throw new TypeError(`priority can only be represented by a ${markAsCode('Number')} representing an integer, or ${markAsCode(null)} if unset.`);
 
     this.#priority = newPriority;
   }
@@ -132,7 +132,14 @@ const Task = class extends TaskPrototype {
   get subtasks() {
     // Return a copy of the array to prevent mutation
     return Array.from(this.#subtasks);
-  };
+  }
+
+  getSubtaskOfIndex(subtaskIndex) {
+    if (!Number.isInteger(subtaskIndex))
+      throw new TypeError(`Parameter ${markAsCode('subtaskIndex')} must be an integer.`);
+
+    return this.#subtasks.at(subtaskIndex) ?? null;
+  }
 
   set subtasks(newSubtasks = []) {
     validateDataTypeOfArrayValues(newSubtasks, 'subtasks', ['Subtask']);
