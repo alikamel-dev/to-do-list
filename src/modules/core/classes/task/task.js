@@ -8,6 +8,7 @@ import { Subtask } from "./subtask";
 import { subscribeToTopic } from "../../TopicPubSub";
 import { taskMovedTopic } from "../taskManager/topic_taskMoved";
 import { resetTimeToZero } from "../../../utils/resetTimeToZero";
+import { publishUpdateSubtaskTask } from "./topic_updateSubtaskTask";
 
 const Task = class extends TaskPrototype {
   // Private elements commented out are those inherited from the mixin.
@@ -144,7 +145,21 @@ const Task = class extends TaskPrototype {
   set subtasks(newSubtasks = []) {
     validateDataTypeOfArrayValues(newSubtasks, 'subtasks', ['Subtask']);
 
-    this.#subtasks = newSubtasks;
+    this.#subtasks = [];
+
+    newSubtasks.forEach((subtask, subtaskIndex) => {
+      const isSubtaskInAnotherTask = (subtask.task !== null && subtask.task !== this);
+
+      if (isSubtaskInAnotherTask)
+        throw new Error(`Cannot add ${markAsCode(`subtasks[${subtaskIndex}]`)} of ID ${subtask.id} to task of ID ${this.id} as it is in another task of ID ${subtask.task.id}.`);
+
+      this.#subtasks.push(subtask);
+    });
+
+    // The completion status of the task is changed by the new subtasks.
+
+    // Notify subtasks of the change to make each one modify its read-only task property.
+    publishUpdateSubtaskTask(this);
   }
 
   get numberOfSubtasks() {

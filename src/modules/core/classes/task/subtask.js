@@ -1,6 +1,8 @@
 import { validateDataType } from "../../../utils/validateDataType";
+import { subscribeToTopic } from "../../TopicPubSub";
 import { SubtaskPrototype } from "../base/base";
 import { generateId } from "../base/generateId";
+import { updateSubtaskTaskTopic } from "./topic_updateSubtaskTask";
 
 const Subtask = class extends SubtaskPrototype {
   // Private elements commented out are those inherited from `SubtaskPrototype`.
@@ -11,6 +13,9 @@ const Subtask = class extends SubtaskPrototype {
 
   #isComplete = false;
 
+  // Read-only field whose value is the task to which the subtask belongs, or `null` if none. The value is internally updated when the subtask is added to or removed from a task.
+  #task = null;
+
   constructor({ title }) {
     super();
 
@@ -20,6 +25,9 @@ const Subtask = class extends SubtaskPrototype {
     Object.assign(this, { title });
 
     // `Object.assign` does not perform deep cloning of objects, which is acceptable for this class.
+
+    // Initiate subscriptions of some private methods to relevant PubSub topics.
+    this.#initiateSubscriptions();
 
     // Make class and objects instantiated from it immutable except for changing values of writable properties.
     Object.seal(this);
@@ -46,9 +54,11 @@ const Subtask = class extends SubtaskPrototype {
   }
 
   set isComplete(isComplete) {
-    validateDataType(isComplete, 'isComplete', ['Boolean']);
+    this.#isComplete = validateDataType(isComplete, 'isComplete', ['Boolean']);
 
-    this.#isComplete = isComplete;
+    // Marking a subtask as incomplete marks its task as incomplete
+    if (this.#task !== null && !isComplete)
+      this.#task.markAsIncomplete();
   }
 
   // The following methods call the setter instead of directly mutating the private variable to ensure the associated effects on tasks occur.
@@ -65,6 +75,38 @@ const Subtask = class extends SubtaskPrototype {
     this.isComplete = !this.#isComplete;
 
     return this.#isComplete;
+  }
+
+  // Accessors for task
+
+  get task() {
+    return this.#task;
+  }
+
+  // Automatically sets the value of the read-only `task` field when the setter for its subtasks field is called.
+  #subscriber_setTask(msg, newTask) {
+    // The setter for subtasks in a task object publishes the topic to which this method is subscribed, with the published data being the task object itself. There are two conditions handled below.
+
+    const isSubtaskInATask = (this.#task !== null);
+
+    // (A) If this subtask is already associated with a task different from the task published, do nothing, since directly moving subtasks across tasks is not allowed.
+    
+    if (isSubtaskInATask && this.#task !== newTask)
+      return;
+
+    // (B) If this subtask is associated with the same task published, or not associated with a task at all, check if the subtask is included in the array of subtasks of the published task, and associate/dissociate the subtask from the task accordingly.
+    
+    const isSubtaskInNewTask = newTask.subtasks.includes(this);
+
+    this.#task = isSubtaskInNewTask ? newTask : null;
+
+    // Calling the setter of the completion status field of the subtask with the same value of the field to enforce changing the completion status of the new task according to the new subtasks array.
+    if (this.#task !== null)
+      this.isComplete = this.#isComplete;
+  }
+
+  #initiateSubscriptions() {
+    subscribeToTopic(this.#subscriber_setTask.bind(this), updateSubtaskTaskTopic);
   }
 
   // JSON-related methods
