@@ -1,10 +1,10 @@
 import { validateDataType } from "../../utils/validateDataType";
-import { publishTopic, subscribeToTopic } from "../TopicPubSub";
+import { subscribeToTopic } from "../TopicPubSub";
 import { TasklistPrototype } from "./base/base";
 
 import { generateId } from "./base/generateId";
 import { Task } from "./task/task";
-import { generateTaskMovedTopic, publishTaskMovedTopic, taskMovedTopic } from "./taskManager/topic_taskMoved";
+import { publishTaskMovedTopic, taskMovedTopic } from "./taskManager/topic_taskMoved";
 
 const Tasklist = class extends TasklistPrototype {
   // Private elements commented out are those inherited from `TasklistPrototype`.
