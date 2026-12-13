@@ -120,7 +120,7 @@
         </symbol>
 
         <!-- (D - 3) Search icon -->
-         <symbol id="search-icon" viewBox="0 0 256 256">
+        <symbol id="search-icon" viewBox="0 0 256 256">
           <path d="M168,112a56,56,0,1,1-56-56A56,56,0,0,1,168,112Zm61.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88,88,0,1,1,11.32-11.31l50.06,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"></path>
         </symbol>
 
@@ -251,7 +251,9 @@
             </button>
           </li>
 
-          <hr>
+          <li role="presentation">
+            <hr/>
+          </li>
 
           <!-- TODO: Improve `aria-label` values. -->
 
@@ -306,10 +308,12 @@
                   All tasks
                 </button>
               </li>
+
+              <li role="presentation">
+                <hr/>
+              </li>
             </ul>
           </li>
-
-          <hr>
 
           <li>
             <ul class="no-marker">
@@ -370,12 +374,12 @@
             </svg>
 
             <span class="text">
-             <!-- Name of the current tab -->
+              <!-- Name of the current tab -->
             </span>
           </h2>
 
           <div class="main-content-body">
-            <ul class="main-content-list no-marker" data-type="tasks">
+            <ul class="main-content-list no-marker hidden" data-type="tasks">
               <template id="list-item-task">
                 <!-- TODO: Make elements with `tabindex="0"` respond to the `Enter` and the `Space` keys the same way they would respond to a click. -->
                 <li class="main-content-list-item" tabindex="0" role="button" data-type="task">
@@ -433,6 +437,62 @@
                       </button>
                     </div>
                   </label>
+                </li>
+              </template>
+            </ul>
+
+            <ul class="main-content-list no-marker" data-type="tasklists">
+              <template id="list-item-tasklist">
+                <!-- TODO: Make elements with `tabindex="0"` respond to the `Enter` and the `Space` keys the same way they would respond to a click. -->
+                <li class="main-content-list-item" tabindex="0" role="button" data-type="tasklist">
+                  <!-- TODO: Set the values of the `for`, `name` and `id` attributes of the following `label` and `input` elements in the script. -->
+
+                  <!-- TODO: Prevent clicking the label from checking the checkbox. -->
+
+                  <span class="main-content-list-item-title" data-type="title">
+                    <!-- Tasklist title -->
+                  </span>
+
+                  <div class="main-content-list-item-details tasklist-details">
+                    <span class="number-of-tasks icon-with-text">
+                      <svg>
+                        <use href="#minimalist-logo-tickmark"></use>
+                      </svg>
+
+                      <!-- TODO: Set the value of `aria-label` for the following element using JavaScript -->
+                      <span class="text">
+                        <span class="completed-number-of-tasks-wrapper">
+                          <span class="completed-number-of-tasks" data-type="numberOfTasksComplete">
+                            <!-- Number of completed tasks -->
+
+                            <span class="sr-only">task(s)</span>
+                          </span>
+
+                          <span class="sr-only">completed</span>
+                        </span>
+
+                        <span class="out-of-slash" aria-labelledby="out-of-label">
+                          /
+
+                          <span class="sr-only" id="out-of-label">
+                            out of
+                          </span>
+                        </span>
+
+                        <span class="total-number-of-tasks-wrapper">
+                          <span class="total-number-of-tasks" data-type="numberOfTasks">
+                            <!-- Number of tasks -->
+                          </span>
+
+                          <span class="sr-only">task(s)</span>
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+
+                  <span class="main-content-list-item-description tasklist-description" data-type="description">
+                    <!-- Tasklist description -->
+                  </span>
                 </li>
               </template>
             </ul>

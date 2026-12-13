@@ -748,6 +748,62 @@ body > * {
   aspect-ratio: 1;
 }
 
+li[data-type="tasklist"] {
+  display: grid;
+  grid-auto-flow: column;
+
+  grid-row: span 2;
+
+  justify-content: space-between;
+  align-items: center;
+
+  .main-content-list-item-details {
+    grid-row: 1;
+  }
+
+  .main-content-list-item-description {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .main-content-list-item-title {
+    font-size: 1.45em;
+    font-weight: 700;
+  }
+
+  .main-content-list-item-details, .main-content-list-item-description {
+    font-size: 0.9em;
+
+    color: var(--foreground-color);
+  }
+
+  .icon-with-text {
+    column-gap: 0.6rem;
+  }
+
+  .icon-with-text > svg {
+    margin-bottom: 1px;
+    margin-top: -1px;
+
+    width: 1.2em;
+  }
+
+  .main-content-list-item-description {
+    display: -webkit-box;
+    
+    line-clamp: 1;
+    -webkit-line-clamp: 1;
+
+    -webkit-box-orient: vertical;
+
+    max-inline-size: 75ch;
+
+    overflow: hidden;
+
+    font-size: 0.85em;
+  }
+}
+
 /* (2 - 3) Empty state message styles */
 
 .empty-state-message {
