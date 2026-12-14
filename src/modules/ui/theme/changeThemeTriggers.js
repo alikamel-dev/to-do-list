@@ -7,6 +7,9 @@ toggleThemeButton.addEventListener('click', () => toggleTheme(true));
 const prefersDarkColorSchemeMediaQueryList = window.matchMedia('(prefers-color-scheme: dark)');
 
 const changeThemeBasedOnPreferredColorScheme = (prefersDarkColorSchemeEvent = prefersDarkColorSchemeMediaQueryList) => {
+  if (localStorage.getItem(userPreferredThemeLocalStorageItem))
+    return;
+
   const newTheme = prefersDarkColorSchemeEvent.matches ? 'dark' : 'light';
 
   changeTheme(newTheme);
