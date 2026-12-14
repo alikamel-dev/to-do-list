@@ -625,14 +625,26 @@ body > * {
   padding: 6px var(--main-content-list-item-padding-left-right);
 
   box-shadow: var(--main-content-list-item-box-shadow);
+
+  --main-content-list-item-interaction-color: rgba(255, 255, 255, 0.05);
+}
+
+:root.dark .main-content-list-item {
+  --main-content-list-item-interaction-color: rgba(255, 255, 255, 0.15);
 }
 
 .main-content-list-item:hover, .main-content-list-item:focus-visible {
-  background-color: var(--muted-color);
+  --main-content-list-item-interaction-bg-lightness: 25%;
+
+  background-color: hsl(from var(--main-content-list-item-interaction-color) h s var(--main-content-list-item-interaction-bg-lightness));
 }
 
 .main-content-list-item:focus-visible, .main-content-list-item *:focus-visible {
   outline-color: var(--brand-color);
+}
+
+.main-content-list-item:active {
+  background-color: hsl(from var(--main-content-list-item-interaction-color) h s calc(var(--main-content-list-item-interaction-bg-lightness) + 25%));
 }
 
 .main-content-list-item label {
@@ -748,6 +760,10 @@ body > * {
   aspect-ratio: 1;
 }
 
+.main-content-list-item .other-controls > button > .icon {
+  width: 1.35em;
+}
+
 li[data-type="tasklist"] {
   display: grid;
   grid-auto-flow: column;
@@ -769,6 +785,10 @@ li[data-type="tasklist"] {
   .main-content-list-item-title {
     font-size: 1.45em;
     font-weight: 700;
+  }
+
+  &:hover .main-content-list-item-title {
+    color: var(--brand-color-dark);
   }
 
   .main-content-list-item-details, .main-content-list-item-description {
@@ -800,7 +820,11 @@ li[data-type="tasklist"] {
 
     overflow: hidden;
 
-    font-size: 0.85em;
+    font-size: 0.9em;
+  }
+
+  .other-controls {
+    justify-self: end;
   }
 }
 
