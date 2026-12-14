@@ -7,6 +7,10 @@ Tasks specifically related to a certain part or parts of code are indicated by a
 > [!NOTE]
 > Pull requests implementing the tasks in this document will be rejected. If you wish to contribute, you can try to resolve one or more of the [issues](https://alikamel-dev.github.io/to-do-list/issues) or otherwise make a contribution that you believe will improve the project.
 
+## Feature detection
+
+- [ ] Handle the case when the user agent's local storage feature is disabled.
+
 ## Accessibility and Semantics
 
 - [ ] Create skip links
@@ -21,7 +25,7 @@ Tasks specifically related to a certain part or parts of code are indicated by a
 
 ## Content
 
-- [ ] Add links to more online platforms
+- [X] Add links to more online platforms
 
 ## Appearance
 
