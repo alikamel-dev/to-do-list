@@ -349,10 +349,32 @@ ul.no-marker, ol.no-marker, dl.no-marker {
   list-style-type: none;
 }
 
-.button-link-row {
+.button-link-row:not(.root-button-link-row) {
   display: flex;
   justify-content: center;
   align-items: center;
+
+  gap: 1rem;
+}
+
+.button-link-row.outlined {
+  position: relative;
+
+  padding: 4px;
+  border-radius: var(--default-border-radius);
+
+  background-color: rgb(from var(--brand-color) r g b / 0.1);
+}
+
+.button-link-row.outlined::after {
+  position: absolute;
+  inset: 0;
+
+  background-color: var(--brand-color);
+}
+
+#follow-system-theme > svg {
+  margin-top: -1px !important;
 }
 
 .button-link-row svg {

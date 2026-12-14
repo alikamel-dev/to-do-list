@@ -79,7 +79,12 @@
           <rect width="256" height="256" fill="none"/>
           <path d="M235.54,150.21a104.84,104.84,0,0,1-37,52.91A104,104,0,0,1,32,120,103.09,103.09,0,0,1,52.88,57.48a104.84,104.84,0,0,1,52.91-37,8,8,0,0,1,10,10,88.08,88.08,0,0,0,109.8,109.8,8,8,0,0,1,10,10Z"/>
         </symbol>
-        
+
+        <!-- (B - 3) Operating system theme icon -->
+        <symbol id="system-theme-icon" fill="#f76f53" viewBox="0 0 256 256">
+          <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM40,128a88.1,88.1,0,0,1,88-88V216A88.1,88.1,0,0,1,40,128Z"></path>
+        </symbol>
+
         <!-- (C) Link icons and logos -->
         
         <!-- (C - 2) GitHub logo -->
@@ -215,12 +220,20 @@
         </a>
       </h1>
 
-      <div class="button-link-row">
-        <button type="button" id="theme-toggle" aria-label="Switch to dark theme" data-function="toggle-theme">
-          <svg xmlns="http://www.w3.org/2000/svg" class="button-icon theme-icon" aria-hidden="true">
-            <use href="#dark-theme-icon"></use>
-          </svg>
-        </button>
+      <div class="button-link-row root-button-link-row">
+        <div class="button-link-row outlined" id="theme-buttons">
+          <button type="button" id="theme-toggle" aria-label="Switch to dark theme" data-function="toggle-theme">
+            <svg xmlns="http://www.w3.org/2000/svg" class="button-icon theme-icon" aria-hidden="true">
+              <use href="#dark-theme-icon"></use>
+            </svg>
+          </button>
+
+          <button type="button" id="follow-system-theme" aria-label="Follow operating system theme" data-function="follow-system-theme">
+            <svg xmlns="http://www.w3.org/2000/svg" class="button-icon theme-icon" aria-hidden="true">
+              <use href="#system-theme-icon"></use>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
