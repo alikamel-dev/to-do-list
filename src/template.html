@@ -155,29 +155,19 @@
           <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm-34.34,77.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/>
         </symbol>
 
-        <!-- (D - 9) Tasklist icon -->
-        <symbol id="tasklist-icon" viewBox="0 0 256 256">
+        <!-- (D - 9) Tasklists icon -->
+        <symbol id="tasklists-icon" viewBox="0 0 256 256">
           <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM192,184H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Zm0-48H64a8,8,0,0,1,0-16H192a8,8,0,0,1,0,16Z"></path>
         </symbol>
 
-        <!-- (D - 10) Collapse icon -->
-        <symbol id="collapse-icon" viewBox="0 0 256 256">
-          <path d="M216.49,168.49a12,12,0,0,1-17,0L128,97,56.49,168.49a12,12,0,0,1-17-17l80-80a12,12,0,0,1,17,0l80,80A12,12,0,0,1,216.49,168.49Z"></path>
-        </symbol>
-
-        <!-- (D - 11) Expand icon -->
-        <symbol id="expand-icon" viewBox="0 0 256 256">
-          <path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"></path>
+        <!-- (D - 10) Tasklist icon -->
+        <symbol id="tasklist-icon" viewBox="0 0 256 256">
+          <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path>
         </symbol>
 
         <!-- (D - 11) New icon -->
         <symbol id="add-icon" viewBox="0 0 256 256">
           <path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"></path>
-        </symbol>
-
-        <!-- (D - 12) Toggle sidebar icon -->
-        <symbol id="toggle-sidebar-icon" viewBox="0 0 256 256">
-          <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H88V56H216V200Z"></path>
         </symbol>
 
         <!-- (E) Other icons -->
@@ -336,7 +326,7 @@
               <li>
                 <button type="button" class="tasklists" data-function="tasklists">
                   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <use href="#tasklist-icon"></use>
+                    <use href="#tasklists-icon"></use>
                   </svg>
 
                   Tasklists
@@ -344,17 +334,47 @@
 
                 <div class="button-link-row">
                   <button type="button" class="collapse-tasklists" data-function="collapse-tasklists">
-                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <use href="#collapse-icon"></use>
-                      </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <use href="#collapse-icon"></use>
+                    </svg>
                   </button>
 
                   <button type="button" class="add-tasklist" data-function="add-tasklist" aria-label="New tasklist">
-                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <use href="#add-icon"></use>
-                      </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <use href="#add-icon"></use>
+                    </svg>
                   </button>
                 </div>
+              </li>
+
+              <!-- It is valid to directly nest a template element within an unordered list element. -->
+              <template id="sidebar-list-item-tasklist-template">
+                <li class="sidebar-list-item-tasklist" data-type="tasklist">
+                  <button type="button">
+                    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <use href="#tasklist-icon"></use>
+                    </svg>
+
+                    <span class="sidebar-list-item-tasklist-title" data-type="title">
+                      <!-- Tasklist title -->
+                    </span>
+                  </button>
+                  
+                  <div class="other-controls button-link-row">
+                    <button type="button" class="main-content-list-item-edit" aria-label="edit tasklist">
+                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                        <use href="#edit-icon"></use>
+                      </svg>
+                    </button>
+
+                    <button type="button" class="main-content-list-item-delete" aria-label="delete tasklist">
+                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                        <use href="#delete-icon"></use>
+                      </svg>
+                    </button>
+                  </div>
+                </li>
+              </template>
               </li>
             </ul>
           </li>
@@ -396,7 +416,7 @@
 
           <div class="main-content-body">
             <ul class="main-content-list no-marker hidden" data-type="tasks">
-              <template id="list-item-task">
+              <template id="list-item-task-template">
                 <!-- TODO: Make elements with `tabindex="0"` respond to the `Enter` and the `Space` keys the same way they would respond to a click. -->
                 <li class="main-content-list-item" tabindex="0" role="button" data-type="task">
                   <!-- TODO: Set the values of the `for`, `name` and `id` attributes of the following `label` and `input` elements in the script. -->
@@ -466,7 +486,7 @@
             </ul>
 
             <ul class="main-content-list no-marker hidden" data-type="tasklists">
-              <template id="list-item-tasklist">
+              <template id="list-item-tasklist-template">
                 <!-- TODO: Make elements with `tabindex="0"` respond to the `Enter` and the `Space` keys the same way they would respond to a click. -->
                 <li class="main-content-list-item" tabindex="0" role="button" data-type="tasklist">
                   <!-- TODO: Set the values of the `for`, `name` and `id` attributes of the following `label` and `input` elements in the script. -->

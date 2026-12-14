@@ -576,7 +576,14 @@ body > * {
 }
 
 #sidebar li svg {
-  width: 2em;
+  --sidebar-item-icon-width: 2em;
+
+  width: var(--sidebar-item-icon-width);
+}
+
+/* Prevent shrinking of sidebar item icons due to flexbox */
+#sidebar li svg:not(.button-link-row svg) {
+  min-width: var(--sidebar-item-icon-width);
 }
 
 #sidebar li.main {
@@ -590,6 +597,19 @@ body > * {
 
 #sidebar hr {
   border: var(--default-border);
+}
+
+.sidebar-list-item-tasklist-title {
+  display: -webkit-box;
+  
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+
+  -webkit-box-orient: vertical;
+
+  overflow: hidden;
+
+  text-align: start;
 }
 
 /* (2 - 2) Main content styles */
