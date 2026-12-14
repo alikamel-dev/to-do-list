@@ -539,7 +539,7 @@ body > * {
   border-right: var(--default-border);
 
   /* The additional `0.2rem` ensures the icons in the sidebar are vertically aligned with the brand logo.  */
-  padding: var(--page-main-padding-top) calc(var(--body-padding) + 0.2rem);
+  padding: calc(var(--page-main-padding-top) * 1.75) calc(var(--body-padding) + 0.2rem);
 
   /* TODO: Make sidebar fixed (not scrolling with the rest of the page). */
   /* TODO: Make sidebar scrollable on overflow. */
@@ -548,15 +548,6 @@ body > * {
 
 #sidebar > * {
   width: 100%;
-}
-
-#sidebar-control-container {
-  display: flex;
-  flex-direction: row-reverse;
-}
-
-#sidebar-control-container svg {
-  width: 1.5em;
 }
 
 #sidebar ul {
@@ -936,45 +927,6 @@ li[data-type="tasklist"] {
 
   padding: 0;
   padding-left: 2%;
-}
-
-button.toggle-footer {
-  --width: 3.75rem;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  position: absolute;
-  bottom: 100%;
-  left: calc(100% - var(--width));
-
-  width: var(--width);
-
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-
-  background-color: var(--brand-color);
-  color: var(--background-color);
-}
-
-button.toggle-footer svg {
-  width: 1.5em;
-}
-
-button.toggle-footer:hover {
-  filter: brightness(0.8);
-}
-
-button.toggle-footer:focus-visible {
-  border: var(--default-border);
-  border-bottom: none;
-
-  border-width: 2px;
-
-  border-color: var(--foreground-color);
-
-  outline-color: transparent;
 }
 
 #footer-text, #footer-text > * {
