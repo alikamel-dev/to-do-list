@@ -224,7 +224,7 @@ a:has(svg > use[href*="github"]) {
   --original-color: #181717;
 }
 
-:root.light .inverted-color-scheme a:has(svg > use[href*="github"]) {
+:root.light .inverted-color-scheme a:has(svg > use[href*="github"], svg > use[href*="x"]) {
   /* The original GitHub logo color has poor contrast with the footer background color in light theme. */
   --original-color: #FFFFFF;
 }
