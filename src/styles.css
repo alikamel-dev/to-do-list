@@ -195,7 +195,7 @@ a:not(:is(.icon)):hover, button:hover {
   gap: 0.15em;
 }
 
-.hidden {
+.main-content-list:not(.current-list) {
   display: none !important;
 }
 
