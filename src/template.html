@@ -355,19 +355,19 @@
                       <use href="#tasklist-icon"></use>
                     </svg>
 
-                    <span class="sidebar-list-item-tasklist-title" data-type="title">
+                    <span class="sidebar-list-item-tasklist-title" data-type="title" data-function="display-tasklist">
                       <!-- Tasklist title -->
                     </span>
                   </button>
                   
                   <div class="other-controls button-link-row">
-                    <button type="button" class="main-content-list-item-edit" aria-label="edit tasklist">
+                    <button type="button" class="main-content-list-item-edit" aria-label="edit tasklist" data-function="edit-tasklist">
                       <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
                         <use href="#edit-icon"></use>
                       </svg>
                     </button>
 
-                    <button type="button" class="main-content-list-item-delete" aria-label="delete tasklist">
+                    <button type="button" class="main-content-list-item-delete" aria-label="delete tasklist" data-function="delete-tasklist">
                       <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
                         <use href="#delete-icon"></use>
                       </svg>
@@ -375,7 +375,6 @@
                   </div>
                 </li>
               </template>
-              </li>
             </ul>
           </li>
         </ul>
@@ -417,8 +416,7 @@
           <div class="main-content-body">
             <ul class="main-content-list no-marker hidden" data-type="tasks">
               <template id="list-item-task-template">
-                <!-- TODO: Make elements with `tabindex="0"` respond to the `Enter` and the `Space` keys the same way they would respond to a click. -->
-                <li class="main-content-list-item" tabindex="0" role="button" data-type="task">
+                <li class="main-content-list-item" data-type="task">
                   <!-- TODO: Set the values of the `for`, `name` and `id` attributes of the following `label` and `input` elements in the script. -->
 
                   <!-- TODO: Prevent clicking the label from checking the checkbox. -->
@@ -472,7 +470,13 @@
                         </span>
                       </button>
 
-                      <div class="other-controls">
+                      <div class="other-controls button-link-row">
+                        <button type="button" class="main-content-list-item-edit" aria-label="edit tasklist">
+                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                            <use href="#edit-icon"></use>
+                          </svg>
+                        </button>
+
                         <button type="button" class="main-content-list-item-delete" aria-label="delete task">
                           <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
                             <use href="#delete-icon"></use>

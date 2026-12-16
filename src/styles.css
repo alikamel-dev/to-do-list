@@ -666,17 +666,17 @@ body > * {
   --main-content-list-item-interaction-color: rgba(255, 255, 255, 0.15);
 }
 
-.main-content-list-item:hover, .main-content-list-item:focus-visible {
+.main-content-list-item[tabindex="0"]:hover, .main-content-list-item[tabindex="0"]:focus-visible {
   --main-content-list-item-interaction-bg-lightness: 25%;
 
   background-color: hsl(from var(--main-content-list-item-interaction-color) h s var(--main-content-list-item-interaction-bg-lightness));
 }
 
-.main-content-list-item:focus-visible, .main-content-list-item *:focus-visible {
+.main-content-list-item[tabindex="0"]:focus-visible, .main-content-list-item *:focus-visible {
   outline-color: var(--brand-color);
 }
 
-.main-content-list-item:active {
+.main-content-list-item[tabindex="0"]:active {
   background-color: hsl(from var(--main-content-list-item-interaction-color) h s calc(var(--main-content-list-item-interaction-bg-lightness) + 25%));
 }
 
