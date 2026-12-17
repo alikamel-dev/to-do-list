@@ -91,12 +91,10 @@ const TaskManager = class {
   getTask(id) {
     validateDataType(id, 'id', ['String']);
 
-    for (const tasklist in this.#tasklists) {
-      const task = tasklist.getTask(id);
+    const task = this.tasks.find(task => task.id === id);
 
-      if (task)
-        return task;
-    }
+    if (task)
+      return task;
 
     return null;
   }
