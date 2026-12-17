@@ -7,7 +7,7 @@ import { taskManager } from "../taskManager/taskManager";
 import { Subtask } from "./subtask";
 import { subscribeToTopic } from "../../TopicPubSub";
 import { taskMovedTopic } from "../taskManager/topic_taskMoved";
-import { resetTimeToZero } from "../../../utils/resetTimeToZero";
+import { isDateValid, resetTimeToZero } from "../../../utils/dateUtils";
 import { publishUpdateSubtaskTask } from "./topic_updateSubtaskTask";
 
 const Task = class extends TaskPrototype {
@@ -73,7 +73,19 @@ const Task = class extends TaskPrototype {
   }
 
   set dueDate(newDueDate = null) {
-    this.#dueDate = validateDataType(newDueDate, 'dueDate', ['Date', 'Null']);
+    let dueDate = validateDataType(newDueDate, 'dueDate', ['Date', 'String', 'Null']);
+
+    const isDueDateAString = (getDataTypeOf(dueDate) === 'String');
+
+    if (isDueDateAString)
+      dueDate = new Date(dueDate);
+
+    const isDueDateValid = isDateValid(dueDate);
+
+    if (!isDueDateValid)
+      throw new Error(`Invalid date object or date string.`);
+
+    this.#dueDate = dueDate;
 
     // Reset the time component of the date, allowing for time-independent date comparisons.
     resetTimeToZero(this.#dueDate);
@@ -221,7 +233,7 @@ const Task = class extends TaskPrototype {
   #initiateSubscriptions() {
     subscribeToTopic(this.#subscriber_setTasklist.bind(this), `${taskMovedTopic}.${this.id}`);
   }
-
+  
   // JSON-related methods
 
   // Used internally by `JSON.stringify()`.
