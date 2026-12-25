@@ -59,6 +59,12 @@ const Tasklist = class extends TasklistPrototype {
     return this.#tasks.length;
   }
 
+  get numberOfCompletedTasks() {
+    const completedTasks = this.#tasks.filter(task => task.isComplete === true);
+
+    return completedTasks.length;
+  }
+
   getTask(id) {
     validateDataType(id, 'id', ['String']);
 
