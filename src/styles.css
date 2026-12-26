@@ -51,16 +51,6 @@
 
   --main-content-list-item-details-color: #2D2D2D;
 
-  /* Priority colors were derived from the brand color by changing the hue, then adjusting the lightness so that the resulting color has a sufficient contrast (at least 3:1) with the adjacent colors in both light and dark modes. */
-
-  /* TODO: Use better colors to represent priorities. Use two variants of each color for light and dark modes if that will be appropriate. */
-
-  --priority-low-color: #A18708;
-  --priority-normal-color: #399C07;
-  --priority-high-color: #F74B4B;
-
-  --priority-unset-color: var(--foreground-color);
-
   /* (3) Other */
 
   --default-border: 1px solid var(--brand-color);
@@ -780,8 +770,13 @@ body > * {
 .main-content-list-item .main-content-list-item-priority {
   min-width: 16px;
   aspect-ratio: 1;
+}
 
-  background-color: var(--priority-unset-color);
+.priority-color {
+  min-width: 100%;
+  aspect-ratio: 1;
+
+  border-radius: inherit;
 }
 
 .main-content-list-item-has-notes {
@@ -795,70 +790,6 @@ body > * {
 
 .main-content-list-item .other-controls > button > .icon {
   width: 1.35em;
-}
-
-li[data-type="tasklist"] {
-  display: grid;
-  grid-auto-flow: column;
-
-  grid-row: span 2;
-
-  justify-content: space-between;
-  align-items: center;
-
-  .main-content-list-item-details {
-    grid-row: 1;
-  }
-
-  .main-content-list-item-description {
-    grid-row: 2;
-    grid-column: 1 / -1;
-  }
-
-  .main-content-list-item-title {
-    font-size: 1.45em;
-    font-weight: 700;
-  }
-
-  &:hover .main-content-list-item-title {
-    color: var(--brand-color-dark);
-  }
-
-  .main-content-list-item-details, .main-content-list-item-description {
-    font-size: 0.9em;
-
-    color: var(--foreground-color);
-  }
-
-  .icon-with-text {
-    column-gap: 0.6rem;
-  }
-
-  .icon-with-text > svg {
-    margin-bottom: 1px;
-    margin-top: -1px;
-
-    width: 1.2em;
-  }
-
-  .main-content-list-item-description {
-    display: -webkit-box;
-    
-    line-clamp: 1;
-    -webkit-line-clamp: 1;
-
-    -webkit-box-orient: vertical;
-
-    max-inline-size: 75ch;
-
-    overflow: hidden;
-
-    font-size: 0.9em;
-  }
-
-  .other-controls {
-    justify-self: end;
-  }
 }
 
 /* (2 - 3) Empty state message styles */
