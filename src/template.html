@@ -394,78 +394,77 @@
                       <span class="main-content-list-item-title" data-type="title">
                         <!-- Task title -->
                       </span>
+                    </div>
+                  </label>
 
-                      <div class="main-content-list-item-badges">
-                        <span class="main-content-list-item-badge-subtasks hidden">
-                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
-                            <use href="#minimalist-logo-tickmark"></use>
-                          </svg>
+                  <div class="main-content-list-item-info">
+                    <div class="main-content-list-item-badges">
+                      <span class="main-content-list-item-badge-subtasks hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                          <use href="#minimalist-logo-tickmark"></use>
+                        </svg>
 
-                          <span class="text">
-                            <span data-type="numberOfCompletedSubtasks">
-                              <!-- Number of completed subtasks -->
+                        <span class="text">
+                          <span data-type="numberOfCompletedSubtasks">
+                            <!-- Number of completed subtasks -->
+                          </span>
+
+                          <span class="out-of-slash" aria-label="out of">
+                            /
+                          </span>
+
+                          <span>
+                            <span data-type="numberOfSubtasks">
+                              <!-- Number of subtasks -->
                             </span>
 
-                            <span class="out-of-slash" aria-labelledby="out-of-label">
-                              /
-                            </span>
+                            <span class="sr-only">subtask(s)</span>
+                          </span>
 
-                            <span>
-                              <span data-type="numberOfSubtasks">
-                                <!-- Number of subtasks -->
-                              </span>
-
-                              <span class="sr-only">subtask(s)</span>
-                            </span>
-
-                            <span class="sr-only">
-                              Completed
-                            </span>
+                          <span class="sr-only">
+                            Completed
                           </span>
                         </span>
+                      </span>
 
-                        <span class="main-content-list-item-badge-overdue hidden" data-type="isOverdue">
-                          Overdue
-                        </span>
-
-                        <span class="main-content-list-item-badge-has-notes hidden" data-type="hasNotes" aria-label="This task has notes attached">
-                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
-                            <use href="#notes-icon"></use>
-                          </svg>
-                        </span>
-                      </div>                      
+                      <span class="main-content-list-item-badge-has-notes hidden" data-type="hasNotes" aria-label="This task has notes attached">
+                        <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                          <use href="#notes-icon"></use>
+                        </svg>
+                      </span>
                     </div>
 
                     <div class="main-content-list-item-details task-details">
                       <!-- `aria-label` cannot be set for `time` elements. -->
                       <span class="main-content-list-item-due-date" aria-label="No date set">
                         <!-- The `time` element is more semantically appropriate for date representation and allows the user agent to offer setting a reminder on the date/time represented by the value of the `datetime` attribute. -->
-                        <time datetime="" class="text" data-type="dueDate">
+                        <time class="text" data-type="dueDate">
                           <!-- Task due date -->
                         </time>
                       </span>
 
                       <button type="button" class="main-content-list-item-priority" data-type="priority" data-function="setPriority" data-value="" aria-label="priority: unset. Press to change priority.">
-                        <div class="priority-color">
+                        <span class="priority-color">
                           <!-- Priority color -->
-                        </div>
+                        </span>
                       </button>
-
-                      <div class="other-controls button-link-row">
-                        <button type="button" aria-label="edit task" data-function="edit-task">
-                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
-                            <use href="#edit-icon"></use>
-                          </svg>
-                        </button>
-
-                        <button type="button" aria-label="delete task" data-function="delete-task">
-                          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
-                            <use href="#delete-icon"></use>
-                          </svg>
-                        </button>
-                      </div>
                     </div>
-                  </label>
+                  </div>
+
+
+                  <div class="other-controls button-link-row">
+                    <button type="button" aria-label="edit task" data-function="edit-task">
+                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                        <use href="#edit-icon"></use>
+                      </svg>
+                    </button>
+
+                    <button type="button" aria-label="delete task" data-function="delete-task">
+                      <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon">
+                        <use href="#delete-icon"></use>
+                      </svg>
+                    </button>
+                  </div>
                 </li>
               </template>
             </ul>

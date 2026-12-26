@@ -638,7 +638,15 @@ body > * {
   row-gap: 12px;
 }
 
+/* TODO: Replace flexbox layout with grid layout and subgrid to properly align badges across list items. */
+
 .main-content-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 1.75%;
+
   border-left: 4px solid var(--brand-color);
   border-radius: var(--default-border-radius);
 
@@ -656,28 +664,13 @@ body > * {
   --main-content-list-item-interaction-color: rgba(255, 255, 255, 0.15);
 }
 
-.main-content-list-item[tabindex="0"]:hover, .main-content-list-item[tabindex="0"]:focus-visible {
-  --main-content-list-item-interaction-bg-lightness: 25%;
-
-  background-color: hsl(from var(--main-content-list-item-interaction-color) h s var(--main-content-list-item-interaction-bg-lightness));
-}
-
-.main-content-list-item[tabindex="0"]:focus-visible, .main-content-list-item *:focus-visible {
-  outline-color: var(--brand-color);
-}
-
-.main-content-list-item[tabindex="0"]:active {
-  background-color: hsl(from var(--main-content-list-item-interaction-color) h s calc(var(--main-content-list-item-interaction-bg-lightness) + 25%));
-}
-
 .main-content-list-item label {
   display: flex;
   justify-content: space-between;
 }
 
 .main-content-list-item label > * {
-  display: grid;
-  grid-auto-flow: column;
+  display: flex;
 
   align-items: center;
 
@@ -685,20 +678,27 @@ body > * {
 }
 
 .main-content-list-item-title {
-  gap: 1rem;
-
   /* Slight adjustment to make the title align with the checkbox. */
   margin-top: -1px;
   margin-bottom: 1px;
-
-  margin-right: 10px;
 }
 
 .main-content-list-item:has(input[type="checkbox"]:checked) .main-content-list-item-title {
   text-decoration: line-through;
 }
 
+.main-content-list-item-info {
+  flex: 1;
+
+  display: flex;
+  justify-content: space-between;
+}
+
 .main-content-list-item-details {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+
   column-gap: var(--main-content-list-item-padding-left-right) !important;
 
   color: var(--main-content-list-item-details-color);
@@ -708,11 +708,11 @@ body > * {
   font-size: 0.85em;
 }
 
-.main-content-list-item.overdue {
-  background-color: var(--muted-color);
-
-  .main-content-list-item-due-date {
-    color: var(--brand-color);
+.main-content-list-item:not(.main-content-list-item:has(input[type="checkbox"]:checked)).overdue {
+  .main-content-list-item-title, .main-content-list-item-due-date {
+    /* The due date text has poor contrast with the background in light mode when rendered in this color */
+    color: var(--brand-color-dark);
+    font-weight: bold;
   }
 }
 
