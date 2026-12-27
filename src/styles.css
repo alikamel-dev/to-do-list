@@ -363,10 +363,6 @@ ul.no-marker, ol.no-marker, dl.no-marker {
   background-color: var(--brand-color);
 }
 
-#follow-system-theme > svg {
-  margin-top: -1px !important;
-}
-
 .button-link-row svg {
   aspect-ratio: 1 / 1;
   height: 100%;
