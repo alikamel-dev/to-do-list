@@ -773,10 +773,15 @@ body > * {
 }
 
 .priority-color {
+  /* `--priority-color` is set using JavaScript. The foreground color is used for the unset priority, by setting `--priority-color` to `initial`. */
+  --background-color: var(--priority-color, var(--foreground-color));
+
   min-width: 100%;
   aspect-ratio: 1;
 
   border-radius: inherit;
+
+  background-color: var(--background-color);
 }
 
 .main-content-list-item-has-notes {
